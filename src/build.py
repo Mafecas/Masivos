@@ -7,7 +7,7 @@ OUT = ROOT / 'Atlas_de_campo.html'
 
 html = SRC.read_text(encoding='utf-8')
 css = (ROOT / 'src' / 'v3.css').read_text(encoding='utf-8')
-js = (ROOT / 'src' / 'v3.js').read_text(encoding='utf-8')
+js = (ROOT / 'src' / 'v3.js').read_text(encoding='utf-8') + (ROOT / 'src' / 'v3_salidas.js').read_text(encoding='utf-8')
 data = DATA.read_text(encoding='utf-8').replace('</', '<\\/')
 js = js.replace('__DATA3__', data)
 

@@ -100,7 +100,7 @@ let siEqCat = 'all', siEqIdx = -1;
 function siEquipView() {
   const cur = siEqIdx >= 0 ? siEq[siEqIdx] : null;
   const on = e => siEqCat === 'all' || siEqCat === e.cat;
-  const zonesFaint = siZhgInt.zones.map(z => '<path d="' + z.d + '" fill="' + z.color + '" fill-rule="evenodd" opacity=".28"/>').join('');
+  const zonesFaint = siZhgInt.zones.map(z => '<path d="' + z.d + '" fill="' + z.color + '" fill-rule="nonzero" opacity=".28"/>').join('');
   const shapes = siEq.map((e, i) => '<path d="' + e.d + '" fill="' + EQ[e.cat][1] + '" fill-opacity="' + (on(e) ? .82 : .1) + '" stroke="' + (i === siEqIdx ? '#0c382f' : '#fff') + '" stroke-width="' + (i === siEqIdx ? 2.2 : .9) + '" class="hotzone" data-act="siEqPick" data-v="' + i + '" style="cursor:pointer"><title>' + safe(EQ_NAME(e)) + ' · ' + num(e.area) + ' m²</title></path>').join('');
   const marks = siEq.map((e, i) => on(e) ? '<g class="pin" data-act="siEqPick" data-v="' + i + '" transform="translate(' + e.c[0].toFixed(1) + ' ' + e.c[1].toFixed(1) + ')" style="cursor:pointer">' + (i === siEqIdx ? '<circle r="15" fill="none" stroke="' + EQ[e.cat][1] + '" stroke-width="2.4" class="pulseRing"/>' : '') + '<circle r="' + (i === siEqIdx ? 10 : 8) + '" fill="' + EQ[e.cat][1] + '" stroke="#fff" stroke-width="1.8"/><g transform="scale(' + (i === siEqIdx ? 1.15 : .95) + ')">' + EQ_ICON[e.cat] + '</g></g>' : '').join('');
   const focus = cur ? [350 + (cur.c[0] - 350) * .25, 240 + (cur.c[1] - 240) * .25] : [350, 240];
